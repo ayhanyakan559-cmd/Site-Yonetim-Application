@@ -40,7 +40,22 @@ To satisfy both Agile delivery and the instructor's CSE 305 architectural and to
 | **Indirection** | `SiteRepository` (`«interface»`) | Decouples `SiteManagementController` from concrete persistence so an ORM/JDBC adapter can replace `InMemorySiteRepository` without touching domain logic. |
 | **Low Coupling & High Cohesion** | Package split (`domain`, `repository`, `service`) + `DatedPeriod` inheritance | Domain entities never depend on CLI, web views, or repository implementations; common temporal state (`Residency`, `ManagementAssignment`) lives once in `DatedPeriod`. |
 
-### 1.2 System Sequence Diagrams (SSDs — `Week#07` Black-Box Notation)
+### 1.2 Use Case Diagram (`Week #7` & Assignment #1 Alignment)
+
+```text
+  :Manager ──┬──> (Manage Site, Blocks & Units)
+             ├──> (Manage Residencies & Roles) ──«include»──> (Verify Active Manager [US01])
+             ├──> (Create Dues & Record Payment) <──«extend»── (Reject Overpayment [BR02])
+             ├──> (View Overdue Debtors)         <──«extend»── (Filter by Block & Period)
+             ├──> (Update Maintenance Status)
+             └──> (Publish Site Announcement)
+
+  :Resident ─┬──> (View Own Unit Statement)      ──«include»──> (Verify Active Residency [US02/BR10])
+             ├──> (Submit Maintenance Request)   ──«include»──> (Verify Active Residency [US02/BR10])
+             └──> (Read Site Announcements)
+```
+
+### 1.3 System Sequence Diagrams (SSDs — `Week#07` Black-Box Notation)
 
 Following `Week#07_InteractionAndClassDiagram.pdf` (Slides 3, 5–9), actors interact with `:System` as a black box using abstract, intention-revealing system events (`recordPayment(...)`, not UI button names) and dashed return values.
 
@@ -84,7 +99,7 @@ SSD 4 — Publish & Read Site Announcements (US24, US25, BR12)
    |                             |--- announcementsList (newest first) ----------------->|
 ```
 
-### 1.3 Design Class Diagram Rules (`Week#07` Slides 13–20)
+### 1.4 Design Class Diagram Rules (`Week#07` Slides 13–20)
 
 Per Dr. Soygazi's `Week#07` notation rules:
 - **Primitive/value attributes** (`- siteName : String`, `- amount : BigDecimal`, `- startDate : LocalDate`) are shown inside the class attribute compartment with `-` private visibility.
@@ -143,7 +158,7 @@ To fulfill the assignment requirement *"Break each story into tasks and assign t
 
 | Story | Pts | Granular Tasks | Assigned Member |
 |---|---|---|---|
-| **EN01** | 5 | 1. Configure `pom.xml`, Maven Wrapper (`mvnw`/`mvnw.cmd`), Java 21 compiler & JUnit 5.<br>2. Set up Django project skeleton, migrations, and `.gitignore` (`target/`, `.venv/`).<br>3. Implement core enums/exceptions (`PeriodState`, `ChargeStatus`, `DomainValidationException`).<br>4. Add GitHub Actions workflow `.github/workflows/ci.yml`. | **Mustafa Ege Türker** (`241805034`) *(Maven/CI)*<br>**Ayhan Yakan** (`241805017`) *(Django skeleton)* |
+| **EN01** | 5 | 1. Configure `pom.xml`, Maven Wrapper (`mvnw`/`mvnw.cmd`), Java 21 compiler & JUnit 5.<br>2. Set up Django project skeleton, migrations, and `.gitignore` (`target/`, `.venv/`).<br>3. Implement core enums/exceptions (`PeriodState`, `ChargeStatus`, `DomainValidationException`).<br>4. Add GitHub Actions workflow `.github/workflows/ci.yml`. | **Mustafa Ege Türker** (`241805034`, `3` pts: Maven/CI)<br>**Ayhan Yakan** (`241805017`, `2` pts: Django skeleton) |
 | **US01** | 3 | 1. Implement `requireActiveManager` guard in `SiteManagementController` and `@manager_required` decorator.<br>2. Configure login/logout views and session routing.<br>3. Write unit tests rejecting resident and former-manager invocations. | **Ayhan Yakan** (`241805017`) |
 | **US02** | 3 | 1. Implement `getResidentUnitStatements` & `getUnitChargesForResident` ownership checks.<br>2. Add `my_home` scoped query and IDOR unit-PK validation.<br>3. Write JUnit 5 and Django negative IDOR tests (`test_resident_cannot_access_other_unit`). | **Ayhan Yakan** (`241805017`) |
 | **US03** | 2 | 1. Implement `ResidentialSite` validation (`siteName`, `address`) & `SiteForm`.<br>2. Write `SiteStructureUniquenessTest` blank-field test cases. | **Nazife Kaya** (`241805082`) |
@@ -166,16 +181,17 @@ To fulfill the assignment requirement *"Break each story into tasks and assign t
 | **US23** | 1 | 1. Display resident's requests on `my_home.html` and retain unit records post-move-out (`BR07`).<br>2. Verify retention test in `MaintenanceAndAnnouncementTddTest`. | **Nazife Kaya** (`241805082`) |
 | **US24** | 2 | 1. Implement `Announcement` & `ResidentialSite.publishAnnouncement` enforcing `BR12` active manager.<br>2. Add `announcements` POST handler.<br>3. Write JUnit 5 `br12_onlyActiveSiteManagerCanPublishAnnouncements`. | **Ayhan Yakan** (`241805017`) |
 | **US25** | 1 | 1. Implement `getAnnouncementsNewestFirst` scoped to active residents & manager.<br>2. Write JUnit 5 sorting & former-resident rejection tests. | **Ayhan Yakan** (`241805017`) |
-| **US26** | 2 | 1. Implement `DemoDataSeeder.seedAydinComplex` & `DemoApplication` CLI summary.<br>2. Maintain `seed_demo.py` management command for Django.<br>3. Verify 60-unit Aydın state via `us26_seedMatchesPdfSection6AydinWorkedExample`. | **Mustafa Ege Türker** (`241805034`) |
+| **US26** | 2 | 1. Verify 60-unit Aydın PDF §6 seed dataset (`DemoDataSeeder` & `seed_demo.py`) across all blocks and balances.<br>2. Validate `DemoApplication` CLI summary and `us26_seedMatchesPdfSection6AydinWorkedExample`. | **Nazife Kaya** (`241805082`) |
 
 **Workload Balance Summary:**
-- **Ayhan Yakan (`241805017`):** `US01, US02, US06, US16, US20, US24, US25` + Django skeleton (`EN01` share) — **22 Story Points**
-- **Mustafa Ege Türker (`241805034`):** `EN01` (Maven/CI), `US08, US10, US11, US13, US15, US18, US26` — **22 Story Points**
-- **Nazife Kaya (`241805082`):** `US03, US04, US05, US07, US12, US17, US21, US22, US23` — **21 Story Points**
+- **Ayhan Yakan (`241805017`):** `EN01` (`2` pts Django skeleton) + `US01` (`3`), `US02` (`3`), `US06` (`3`), `US16` (`5`), `US20` (`3`), `US24` (`2`), `US25` (`1`) — **22 Story Points**
+- **Mustafa Ege Türker (`241805034`):** `EN01` (`3` pts Maven/CI) + `US08` (`3`), `US10` (`5`), `US11` (`2`), `US13` (`3`), `US15` (`3`), `US18` (`3`) — **22 Story Points**
+- **Nazife Kaya (`241805082`):** `US03` (`2`), `US04` (`2`), `US05` (`3`), `US07` (`2`), `US12` (`2`), `US17` (`3`), `US21` (`2`), `US22` (`2`), `US23` (`1`), `US26` (`2`) — **21 Story Points**
+- **Total Sprint #1 Commitment:** **`22 + 22 + 21 = 65` Story Points**
 
 ### 2.4 Trello Tracking
 
-Our live board ([Site Yönetim Uygulaması – Agile Sprint Board](https://trello.com/b/TJRYcEA2/site-y%C3%B6netim-uygulamas%C4%B1-agile-sprint-board)) follows Dr. Soygazi's reference template (`https://trello.com/b/ZqN99gGN/agile-sprint-board`), organizing cards from left to right across `📌 Project Info` → `Product Backlog` → `Sprint Backlog – S1` → `In Progress` → `Review / Testing` → `20.11.26 Sprint – Complete`, with `(points) USxx` prefixes, theme/MoSCoW/MVP labels, `Tasks` and `DoD` checklists (`100%` completed), and a `👍 Sprint Review 👎` summary card.
+Our live board ([Site Yönetim Uygulaması – Agile Sprint Board](https://trello.com/b/TJRYcEA2/site-y%C3%B6netim-uygulamas%C4%B1-agile-sprint-board)) follows Dr. Soygazi's reference template (`https://trello.com/b/ZqN99gGN/agile-sprint-board`), organizing cards from left to right across `📌 Project Info` → `Product Backlog` → `Sprint Backlog – S1` → `In Progress` → `Review / Testing` → `20.11.26 Sprint – Complete`, with `(points) USxx` prefixes, theme/MoSCoW/MVP labels, `Tasks` and `DoD` checklists (`100%` completed), and a `👍 Sprint Review 👎` summary card. The `20.11.26 Sprint – Complete` list records the initial MVP sprint baseline whose 24 stories were hardened for Assignment #3 (`15.12.2026`) with Maven, Java 21, JUnit 5 TDD, CI, and per-member task assignments, while the 4 remaining items in `Product Backlog` (`US14`, `US27`, `US19`, `US09` — 12 points) remain queued for Sprint #2 (`22.12.2026`).
 
 ![Trello Agile Sprint Board Overview](images/trello_sprint1_board.png)
 

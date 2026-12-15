@@ -1,9 +1,14 @@
 {% extends "complex/base.html" %}
+<!--
+Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
+Student No(s)#     : 241805017, 241805034, 241805082
+General Comments   : Django HTML template (unit_detail.html) for Residential Complex Management.
+-->
 {% block title %}Unit {{ unit }}{% endblock %}
 {% block content %}
-<p class="small"><a href="{% url 'overview' %}">← Overview</a></p>
+<p class="small"><a href="{% url 'overview' %}">â† Overview</a></p>
 <div class="row-between">
-  <h1>Unit {{ unit }} <span class="muted small">· Block {{ unit.block.block_label }}, floor {{ unit.floor_number }}</span></h1>
+  <h1>Unit {{ unit }} <span class="muted small">Â· Block {{ unit.block.block_label }}, floor {{ unit.floor_number }}</span></h1>
   {% if active_residencies %}<span class="badge s-occupied">Occupied</span>{% else %}<span class="badge s-vacant">Vacant</span>{% endif %}
 </div>
 
@@ -16,7 +21,7 @@
       <tr>
         <td>{{ r.person.full_name }}<br><span class="muted small">{{ r.person.telephone }} {{ r.person.email }}</span></td>
         <td>{{ r.start_date|date:"j M Y" }}</td>
-        <td>{% if r.end_date %}{{ r.end_date|date:"j M Y" }}{% else %}—{% endif %}</td>
+        <td>{% if r.end_date %}{{ r.end_date|date:"j M Y" }}{% else %}â€”{% endif %}</td>
         <td>
           {% if r.current_state == "Active" %}
             {% if r.end_date %}<span class="badge s-occupied">Active (ends {{ r.end_date|date:"j M Y" }})</span>{% endif %}
@@ -30,7 +35,7 @@
           {% else %}<span class="badge s-ended">Ended</span>{% endif %}
         </td>
       </tr>
-      {% empty %}<tr><td colspan="4" class="muted">No residency records — the unit is vacant.</td></tr>{% endfor %}
+      {% empty %}<tr><td colspan="4" class="muted">No residency records â€” the unit is vacant.</td></tr>{% endfor %}
     </table>
     <h3>Record residency</h3>
     <form method="post" action="{% url 'residency_add' unit.pk %}" class="inline">{% csrf_token %}
@@ -51,7 +56,7 @@
           <td><span class="badge s-{{ q.status|slugify }}">{{ q.status }}</span></td></tr>
       {% empty %}<tr><td colspan="4" class="muted">No requests.</td></tr>{% endfor %}
     </table>
-    <p class="small"><a href="{% url 'requests' %}">Manage all requests →</a></p>
+    <p class="small"><a href="{% url 'requests' %}">Manage all requests â†’</a></p>
   </div>
 </div>
 
@@ -67,7 +72,7 @@
       <td class="num">{{ c.paid_amount|floatformat:"2g" }}</td>
       <td class="num"><b>{{ c.outstanding_amount|floatformat:"2g" }}</b></td>
       <td><span class="badge s-{{ c.current_status|slugify }}">{{ c.current_status }}</span></td>
-      <td class="small">{% for p in c.payments.all %}{{ p.reference_number }}: {{ p.amount|floatformat:"2g" }} ({{ p.payment_date|date:"j M" }}, {{ p.method }}, {{ p.person }})<br>{% empty %}<span class="muted">—</span>{% endfor %}</td>
+      <td class="small">{% for p in c.payments.all %}{{ p.reference_number }}: {{ p.amount|floatformat:"2g" }} ({{ p.payment_date|date:"j M" }}, {{ p.method }}, {{ p.person }})<br>{% empty %}<span class="muted">â€”</span>{% endfor %}</td>
       <td>{% if c.outstanding_amount > 0 %}<a class="btn sm" style="padding:4px 9px;font-size:13px" href="{% url 'payment_add' c.pk %}">Record payment</a>{% endif %}</td>
     </tr>
     {% empty %}<tr><td colspan="8" class="muted">No charges yet.</td></tr>{% endfor %}

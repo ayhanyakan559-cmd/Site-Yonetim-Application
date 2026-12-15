@@ -1,11 +1,16 @@
 {% extends "complex/base.html" %}
+<!--
+Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
+Student No(s)#     : 241805017, 241805034, 241805082
+General Comments   : Django HTML template (announcements.html) for Residential Complex Management.
+-->
 {% block title %}Announcements{% endblock %}
 {% block content %}
-<h1>Announcements <span class="muted small">· {{ site.site_name }}</span></h1>
+<h1>Announcements <span class="muted small">Â· {{ site.site_name }}</span></h1>
 <div class="grid g2">
   <div class="card">
     {% for a in announcements %}
-      <div class="ann"><b>{{ a.title }}</b> <span class="muted small">· {{ a.publication_date|date:"j M Y" }} · {{ a.author }}</span><p>{{ a.message }}</p></div>
+      <div class="ann"><b>{{ a.title }}</b> <span class="muted small">Â· {{ a.publication_date|date:"j M Y" }} Â· {{ a.author }}</span><p>{{ a.message }}</p></div>
     {% empty %}<p class="muted">No announcements yet.</p>{% endfor %}
   </div>
   {% if form %}
