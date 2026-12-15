@@ -26,7 +26,7 @@
 | A1 | Team = 3 group members: **Ayhan Yakan**, **Mustafa Ege Türker**, **Nazife Kaya**. Suggested Scrum roles (confirm or swap): **Product Owner** (Ayhan Yakan), **Scrum Master** (Mustafa Ege Türker), **Developers** (all 3, including Nazife Kaya). |
 | A2 | **Deadline is today, 20 Nov 2026.** The plan is compressed into **one MVP sprint (Sprint 1, 20 Nov 2026)** that delivers every Must story. Should and Could stories stay in the Product Backlog for later sprints. |
 | A3 | Sprint 1 commitment = 60 Must points. The team works on it together at the same time. |
-| A4 | Technology stack: **Python 3 + Django + SQLite**, server-rendered HTML, UI in English. Code lives in `C:\Users\FEDYA\Desktop\SiteYonetim`. |
+| A4 | Technology stack: **Python 3 + Django + SQLite**, server-rendered HTML, UI in English. Code lives in `./Site-Yonetim-Application`. |
 | A5 | One residential site per installation in the demo. The model supports more, but the demo UI targets one. |
 | A6 | Scope exclusions are taken directly from the PDF §1: ownership, legal debt liability, common-area maintenance, suppliers, payroll, voting, reservations, banking integration, refunds, late-payment interest, money transfer. Currency is always TRY. |
 
