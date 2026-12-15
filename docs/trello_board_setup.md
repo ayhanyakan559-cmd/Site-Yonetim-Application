@@ -70,7 +70,7 @@ Due:     20 Nov 2026
 - `Product Owner: Ayhan Yakan (241805017)` *(confirm/swap on Trello if needed)*
 - `Scrum Master: Mustafa Ege Türker (241805034)`
 - `Developer: Nazife Kaya (241805082)` *(all 3 members contribute as Developers)*
-- `Vision & MVP` (Python + Django + SQLite demo at `C:\Users\FEDYA\Desktop\SiteYonetim`)
+- `Vision & MVP` (Python + Django + SQLite demo at `./Site-Yonetim-Application`)
 - `Definition of Done`
 - `TH1`–`TH5` (one card per theme)
 - `EP1`–`EP10` (one card per epic)
