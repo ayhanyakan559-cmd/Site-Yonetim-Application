@@ -14,6 +14,8 @@ import tr.edu.adu.cse305.siteyonetim.repository.SiteRepository;
 import tr.edu.adu.cse305.siteyonetim.service.DemoDataSeeder;
 import tr.edu.adu.cse305.siteyonetim.service.SiteManagementController;
 
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -23,6 +25,7 @@ import java.util.List;
 public class DemoApplication {
 
     public static void main(String[] args) {
+        PrintStream out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
         SiteRepository repository = new InMemorySiteRepository();
         SiteManagementController controller = new SiteManagementController(repository);
         ResidentialSite site = new DemoDataSeeder().seedAydinComplex(controller);
@@ -34,23 +37,23 @@ public class DemoApplication {
                 controller.getOverdueUnitSummaries(manager, site, null, null, refDate);
         Unit a12 = site.findBlock("A").orElseThrow().findUnit(12).orElseThrow();
 
-        System.out.println("=== Site Yonetim Application - Sprint #1 Working Increment ===");
-        System.out.println("Site            : " + site.getSiteName() + " (" + site.getAddress() + ")");
-        System.out.println("Active Manager  : " + manager.getFullName());
-        System.out.println("Units           : " + summary.totalUnits() + " total ("
+        out.println("=== Site Yonetim Application - Sprint #1 Working Increment ===");
+        out.println("Site            : " + site.getSiteName() + " (" + site.getAddress() + ")");
+        out.println("Active Manager  : " + manager.getFullName());
+        out.println("Units           : " + summary.totalUnits() + " total ("
                 + summary.occupiedUnits() + " occupied, " + summary.vacantUnits() + " vacant)");
-        System.out.println("Open Requests   : " + summary.openRequestsCount());
-        System.out.println("Overdue Total   : TRY " + summary.overdueTotal());
-        System.out.println("--- Unit A-12 Dues Ledger ---");
+        out.println("Open Requests   : " + summary.openRequestsCount());
+        out.println("Overdue Total   : TRY " + summary.overdueTotal());
+        out.println("--- Unit A-12 Dues Ledger ---");
         for (DuesCharge charge : a12.getDuesCharges()) {
-            System.out.println("  " + charge.getBillingPeriod() + " | Amount: TRY " + charge.getAmount()
+            out.println("  " + charge.getBillingPeriod() + " | Amount: TRY " + charge.getAmount()
                     + " | Paid: TRY " + charge.getPaidAmount()
                     + " | Outstanding: TRY " + charge.getOutstandingAmount()
                     + " | Status: " + charge.getStatus(refDate).getLabel());
         }
-        System.out.println("--- Overdue Debtors (Sorted Descending) ---");
+        out.println("--- Overdue Debtors (Sorted Descending) ---");
         for (SiteManagementController.OverdueUnitSummary row : overdueList) {
-            System.out.println("  " + row.unit().getUnitCode() + " | Overdue: TRY " + row.totalOverdue());
+            out.println("  " + row.unit().getUnitCode() + " | Overdue: TRY " + row.totalOverdue());
         }
     }
 }
