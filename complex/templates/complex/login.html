@@ -1,9 +1,14 @@
 {% extends "complex/base.html" %}
+<!--
+Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
+Student No(s)#     : 241805017, 241805034, 241805082
+General Comments   : Django HTML template (login.html) for Residential Complex Management.
+-->
 {% block title %}Log in{% endblock %}
 {% block content %}
 <div class="card" style="max-width:420px;margin:40px auto;">
   <h1>Log in</h1>
-  <p class="muted small">Residential Complex Management — Site Yönetim Uygulaması</p>
+  <p class="muted small">Residential Complex Management â€” Site YÃ¶netim UygulamasÄ±</p>
   {% if form.errors %}<ul class="messages"><li class="error">Invalid username or password.</li></ul>{% endif %}
   <form method="post" class="stack">{% csrf_token %}
     <div><label for="id_username">Username</label>{{ form.username }}</div>
@@ -11,6 +16,6 @@
     <input type="hidden" name="next" value="{{ next }}">
     <button type="submit">Log in</button>
   </form>
-  <p class="muted small" style="margin-top:16px;">Demo accounts: <b>deniz</b> (manager) · <b>ayse</b> (resident) · <b>mehmet</b> (resident) — password <code>demo-pass-2026</code></p>
+  <p class="muted small" style="margin-top:16px;">Demo accounts: <b>deniz</b> (manager) Â· <b>ayse</b> (resident) Â· <b>mehmet</b> (resident) â€” password <code>demo-pass-2026</code></p>
 </div>
 {% endblock %}

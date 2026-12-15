@@ -1,11 +1,16 @@
 {% extends "complex/base.html" %}
+<!--
+Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
+Student No(s)#     : 241805017, 241805034, 241805082
+General Comments   : Django HTML template (payment_form.html) for Residential Complex Management.
+-->
 {% block title %}Record payment{% endblock %}
 {% block content %}
-<p class="small"><a href="{% url 'unit_detail' charge.unit.pk %}">← Unit {{ charge.unit }}</a></p>
+<p class="small"><a href="{% url 'unit_detail' charge.unit.pk %}">â† Unit {{ charge.unit }}</a></p>
 <div class="card" style="max-width:560px">
   <h1>Record confirmed payment</h1>
-  <p>Charge: <b>{{ charge.unit }} · {{ charge.period_label }}</b><br>
-     Amount TRY {{ charge.amount|floatformat:"2g" }} · paid TRY {{ charge.paid_amount|floatformat:"2g" }} ·
+  <p>Charge: <b>{{ charge.unit }} Â· {{ charge.period_label }}</b><br>
+     Amount TRY {{ charge.amount|floatformat:"2g" }} Â· paid TRY {{ charge.paid_amount|floatformat:"2g" }} Â·
      <b>outstanding TRY {{ charge.outstanding_amount|floatformat:"2g" }}</b></p>
   <p class="small muted">The system records payments that are already confirmed. It does not transfer money. A payment cannot exceed the outstanding amount.</p>
   <form method="post" class="stack">{% csrf_token %}
