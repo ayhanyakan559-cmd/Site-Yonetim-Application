@@ -1,0 +1,49 @@
+name: CSE305 Continuous Integration
+
+on:
+  push:
+    branches: [ main, develop, "feature/**" ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  maven-junit5-tdd:
+    name: Java 21 + Maven + JUnit 5 Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run Maven compile, JUnit 5 tests, and JAR packaging
+        run: ./mvnw -B clean test package
+
+      - name: Run packaged Sprint #1 verification increment
+        run: java -jar target/site-yonetim-application-1.0.0-SPRINT1.jar
+
+  django-web-suite:
+    name: Python 3.12 + Django Web Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Django system checks and automated tests
+        run: |
+          python manage.py check
+          python manage.py test -v 2

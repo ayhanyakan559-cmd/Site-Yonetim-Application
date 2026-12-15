@@ -7,3 +7,9 @@ staticfiles/
 .env
 .DS_Store
 Thumbs.db
+
+# Maven & Java
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
