@@ -1,11 +1,16 @@
 {% extends "complex/base.html" %}
+<!--
+Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
+Student No(s)#     : 241805017, 241805034, 241805082
+General Comments   : Django HTML template (my_home.html) for Residential Complex Management.
+-->
 {% block title %}My apartment{% endblock %}
 {% block content %}
 <h1>My apartment</h1>
 {% for u in units %}
 <div class="card">
   <div class="row-between">
-    <h2>Unit {{ u.unit }} <span class="muted small">· {{ u.unit.site.site_name }} · floor {{ u.unit.floor_number }} · resident since {{ u.since|date:"j M Y" }}</span></h2>
+    <h2>Unit {{ u.unit }} <span class="muted small">Â· {{ u.unit.site.site_name }} Â· floor {{ u.unit.floor_number }} Â· resident since {{ u.since|date:"j M Y" }}</span></h2>
     <b>Outstanding balance: TRY {{ u.outstanding|floatformat:"2g" }}</b>
   </div>
   <table>
@@ -16,7 +21,7 @@
       <td class="num">{{ c.amount|floatformat:"2g" }}</td><td class="num">{{ c.paid_amount|floatformat:"2g" }}</td>
       <td class="num"><b>{{ c.outstanding_amount|floatformat:"2g" }}</b></td>
       <td><span class="badge s-{{ c.current_status|slugify }}">{{ c.current_status }}</span></td>
-      <td class="small">{% for p in c.payments.all %}{{ p.reference_number }}: TRY {{ p.amount|floatformat:"2g" }} on {{ p.payment_date|date:"j M Y" }} ({{ p.method }})<br>{% empty %}<span class="muted">—</span>{% endfor %}</td>
+      <td class="small">{% for p in c.payments.all %}{{ p.reference_number }}: TRY {{ p.amount|floatformat:"2g" }} on {{ p.payment_date|date:"j M Y" }} ({{ p.method }})<br>{% empty %}<span class="muted">â€”</span>{% endfor %}</td>
     </tr>
     {% empty %}<tr><td colspan="7" class="muted">No charges.</td></tr>{% endfor %}
   </table>
@@ -42,9 +47,9 @@
     </table>
   </div>
   <div class="card">
-    <div class="row-between"><h2>Latest announcements</h2><a class="small" href="{% url 'announcements' %}">All →</a></div>
+    <div class="row-between"><h2>Latest announcements</h2><a class="small" href="{% url 'announcements' %}">All â†’</a></div>
     {% for a in latest_announcements %}
-      <div class="ann"><b>{{ a.title }}</b> <span class="muted small">· {{ a.publication_date|date:"j M Y" }}</span><p>{{ a.message }}</p></div>
+      <div class="ann"><b>{{ a.title }}</b> <span class="muted small">Â· {{ a.publication_date|date:"j M Y" }}</span><p>{{ a.message }}</p></div>
     {% empty %}<p class="muted">No announcements.</p>{% endfor %}
   </div>
 </div>

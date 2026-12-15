@@ -1,4 +1,9 @@
 {% extends "complex/base.html" %}
+<!--
+Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
+Student No(s)#     : 241805017, 241805034, 241805082
+General Comments   : Django HTML template (overview.html) for Residential Complex Management.
+-->
 {% block title %}Overview{% endblock %}
 {% block content %}
 <div class="row-between">
@@ -9,13 +14,13 @@
   <div class="stat"><b>{{ total_units }}</b><span>Units</span></div>
   <div class="stat"><b>{{ occupied }}</b><span>Occupied</span></div>
   <div class="stat"><b>{{ vacant }}</b><span>Vacant</span></div>
-  <a class="stat" href="{% url 'debtors' %}" style="text-decoration:none;color:inherit"><b style="color:var(--red)">{{ overdue_count }}</b><span>Overdue charges →</span></a>
-  <a class="stat" href="{% url 'requests' %}?status=Open" style="text-decoration:none;color:inherit"><b>{{ open_requests }}</b><span>Unresolved requests →</span></a>
+  <a class="stat" href="{% url 'debtors' %}" style="text-decoration:none;color:inherit"><b style="color:var(--red)">{{ overdue_count }}</b><span>Overdue charges â†’</span></a>
+  <a class="stat" href="{% url 'requests' %}?status=Open" style="text-decoration:none;color:inherit"><b>{{ open_requests }}</b><span>Unresolved requests â†’</span></a>
 </div>
 
 {% for block in blocks %}
 <div class="card">
-  <h2>Block {{ block.block_label }} <span class="muted small">· {{ block.units.all|length }} units</span></h2>
+  <h2>Block {{ block.block_label }} <span class="muted small">Â· {{ block.units.all|length }} units</span></h2>
   <div class="units">
     {% for unit in block.units.all %}
       <a class="unit {% if unit.current %}occ{% endif %}" href="{% url 'unit_detail' unit.pk %}">

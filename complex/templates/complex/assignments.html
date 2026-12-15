@@ -1,4 +1,9 @@
 {% extends "complex/base.html" %}
+<!--
+Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
+Student No(s)#     : 241805017, 241805034, 241805082
+General Comments   : Django HTML template (assignments.html) for Residential Complex Management.
+-->
 {% block title %}Managers{% endblock %}
 {% block content %}
 <h1>Management assignments</h1>
@@ -9,7 +14,7 @@
       {% for a in assignments %}
       <tr>
         <td>{{ a.person }}</td><td>{{ a.start_date|date:"j M Y" }}</td>
-        <td>{% if a.end_date %}{{ a.end_date|date:"j M Y" }}{% else %}—{% endif %}</td>
+        <td>{% if a.end_date %}{{ a.end_date|date:"j M Y" }}{% else %}â€”{% endif %}</td>
         <td>{% if a.current_state == "Active" %}<span class="badge s-occupied">{% if a.end_date %}Active (ends {{ a.end_date|date:"j M Y" }}){% else %}Active{% endif %}</span>
               <details><summary class="small">End assignment</summary>
                 <form method="post" action="{% url 'assignment_end' a.pk %}" class="inline">{% csrf_token %}

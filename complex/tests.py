@@ -7,6 +7,7 @@ General Comments   : Automated tests covering business rules BR01-BR14, role acc
 from datetime import date, timedelta
 from decimal import Decimal
 from io import StringIO
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -576,9 +577,10 @@ class ManagerWorkflowAndSeedTests(ComplexTestMixin, TestCase):
         self.assertTrue(MaintenanceRequest.objects.filter(unit=a12, subject="Leaking tap", status="Open").exists())
         self.assertTrue(Announcement.objects.filter(title="Water Maintenance").exists())
 
-        # Debtors view as Deniz lists B-05 (1000) above C-03 (700)
+        # Debtors view as Deniz lists B-05 (1000) above C-03 (700) during the Nov 2026 demo window
         self.assertTrue(self.client.login(username="deniz", password="demo-pass-2026"))
-        debtors_resp = self.client.get(reverse("debtors"))
+        with patch("django.utils.timezone.localdate", return_value=date(2026, 11, 20)):
+            debtors_resp = self.client.get(reverse("debtors"))
         self.assertEqual(debtors_resp.status_code, 200)
         rows = debtors_resp.context["rows"]
         self.assertEqual([str(r["unit"]) for r in rows], ["B-05", "C-03"])

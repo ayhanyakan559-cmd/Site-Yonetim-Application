@@ -1,9 +1,14 @@
 <!doctype html>
+<!--
+Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
+Student No(s)#     : 241805017, 241805034, 241805082
+General Comments   : Django HTML template (base.html) for Residential Complex Management.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Site Yönetim{% endblock %} · Site Yönetim</title>
+  <title>{% block title %}Site YÃ¶netim{% endblock %} Â· Site YÃ¶netim</title>
   <style>
     :root { --bg:#f4f6f8; --card:#fff; --ink:#1f2933; --muted:#616e7c; --line:#e4e7eb; --brand:#2f6f5e; --brand-2:#e8f3ef;
             --red:#b42318; --red-bg:#fdecea; --amber:#9a6700; --amber-bg:#fff4d6; --green:#1a7f37; --green-bg:#e6f4ea; --blue:#1d4ed8; --blue-bg:#e8efff; }
@@ -63,7 +68,7 @@
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="{% url 'home' %}">🏢 Site Yönetim</a>
+    <a class="brand" href="{% url 'home' %}">ğŸ¢ Site YÃ¶netim</a>
     {% if user.is_authenticated %}
     <nav>
       {% if is_manager %}
@@ -77,7 +82,7 @@
       {% if is_manager or is_resident %}<a href="{% url 'announcements' %}">Announcements</a>{% endif %}
     </nav>
     <div class="who">
-      <span>{{ current_person|default:user.username }}{% if is_manager %} · manager{% endif %}{% if is_resident %} · resident{% endif %}</span>
+      <span>{{ current_person|default:user.username }}{% if is_manager %} Â· manager{% endif %}{% if is_resident %} Â· resident{% endif %}</span>
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
     </div>
     {% endif %}
@@ -87,6 +92,6 @@
   {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
   {% block content %}{% endblock %}
 </main>
-<footer>Residential Complex Management · demo version · all amounts in TRY · fictional data</footer>
+<footer>Residential Complex Management Â· demo version Â· all amounts in TRY Â· fictional data</footer>
 </body>
 </html>

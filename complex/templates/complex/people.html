@@ -1,4 +1,9 @@
 {% extends "complex/base.html" %}
+<!--
+Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
+Student No(s)#     : 241805017, 241805034, 241805082
+General Comments   : Django HTML template (people.html) for Residential Complex Management.
+-->
 {% block title %}People{% endblock %}
 {% block content %}
 <h1>People</h1>
@@ -13,7 +18,7 @@
         <td>{% if row.is_manager %}<span class="badge s-in-progress">Manager</span> {% endif %}
             {% for u in row.units %}<a class="badge s-occupied" href="{% url 'unit_detail' u.pk %}">Resident {{ u }}</a> {% endfor %}
             {% if not row.is_manager and not row.units %}<span class="muted small">No active role</span>{% endif %}</td>
-        <td class="small">{% if row.person.user %}{{ row.person.user.username }}{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td class="small">{% if row.person.user %}{{ row.person.user.username }}{% else %}<span class="muted">â€”</span>{% endif %}</td>
       </tr>
       {% empty %}<tr><td colspan="4" class="muted">No people yet.</td></tr>{% endfor %}
     </table>
