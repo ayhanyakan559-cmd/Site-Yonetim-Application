@@ -21,6 +21,7 @@ public class ResidentialSite {
     private String address;
     private final List<Block> blocks = new ArrayList<>();
     private final List<ManagementAssignment> managementAssignments = new ArrayList<>();
+    private final List<Announcement> announcements = new ArrayList<>();
 
     public ResidentialSite(String siteName, String address) {
         updateDetails(siteName, address);
@@ -107,6 +108,21 @@ public class ResidentialSite {
 
     public Optional<Person> getActiveManager(LocalDate on) {
         return getActiveAssignment(on).map(ManagementAssignment::getPerson);
+    }
+
+    public Announcement publishAnnouncement(
+            Person author,
+            String title,
+            String message,
+            LocalDate publicationDate
+    ) {
+        Announcement announcement = new Announcement(this, author, title, message, publicationDate);
+        announcements.add(announcement);
+        return announcement;
+    }
+
+    public List<Announcement> getAnnouncements() {
+        return Collections.unmodifiableList(announcements);
     }
 
     @Override

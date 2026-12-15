@@ -25,6 +25,7 @@ public class Unit {
     private final int floorNumber;
     private final List<Residency> residencies = new ArrayList<>();
     private final List<DuesCharge> duesCharges = new ArrayList<>();
+    private final List<MaintenanceRequest> maintenanceRequests = new ArrayList<>();
 
     Unit(Block block, int unitNumber, int floorNumber) {
         this.block = block;
@@ -116,6 +117,21 @@ public class Unit {
                 .filter(c -> c.getStatus(on) == ChargeStatus.OVERDUE)
                 .map(DuesCharge::getOutstandingAmount)
                 .reduce(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP), BigDecimal::add);
+    }
+
+    public MaintenanceRequest submitMaintenanceRequest(
+            Person resident,
+            String subject,
+            String description,
+            LocalDate submissionDate
+    ) {
+        MaintenanceRequest request = new MaintenanceRequest(this, resident, subject, description, submissionDate);
+        maintenanceRequests.add(request);
+        return request;
+    }
+
+    public List<MaintenanceRequest> getMaintenanceRequests() {
+        return Collections.unmodifiableList(maintenanceRequests);
     }
 
     @Override
