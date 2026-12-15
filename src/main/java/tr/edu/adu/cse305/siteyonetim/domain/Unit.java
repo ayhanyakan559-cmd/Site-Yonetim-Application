@@ -1,11 +1,14 @@
 /*
 Name(s) Surname(s) : Ayhan Yakan, Mustafa Ege Türker, Nazife Kaya
 Student No(s)#     : 241805017, 241805034, 241805082
-General Comments   : Apartment unit entity tracking occupancy and residency history (D02, D04, BR06, BR07). GRASP: Creator & Information Expert.
+General Comments   : Apartment unit entity tracking occupancy, residency history, and unit dues ledger (D02, D04, D06, BR06-BR07, BR09). GRASP: Creator & Information Expert.
 */
 package tr.edu.adu.cse305.siteyonetim.domain;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,13 +16,15 @@ import java.util.Locale;
 
 /**
  * Independent apartment unit inside a {@link Block} (D02).
- * <p><b>GRASP Creator &amp; Information Expert:</b> Records {@link Residency} instances and evaluates occupancy.</p>
+ * <p><b>GRASP Creator &amp; Information Expert:</b> Records {@link Residency} and {@link DuesCharge}
+ * instances, evaluates occupancy, and aggregates unit outstanding balances.</p>
  */
 public class Unit {
     private final Block block;
     private final int unitNumber;
     private final int floorNumber;
     private final List<Residency> residencies = new ArrayList<>();
+    private final List<DuesCharge> duesCharges = new ArrayList<>();
 
     Unit(Block block, int unitNumber, int floorNumber) {
         this.block = block;
@@ -77,6 +82,40 @@ public class Unit {
 
     public boolean isOccupied(LocalDate on) {
         return residencies.stream().anyMatch(r -> r.isActiveOn(on));
+    }
+
+    public DuesCharge createDuesCharge(YearMonth billingPeriod, BigDecimal amount, LocalDate dueDate) {
+        if (billingPeriod == null) {
+            throw new DomainValidationException("D06", "Billing period is required.");
+        }
+        boolean duplicatePeriod = duesCharges.stream()
+                .anyMatch(c -> c.getBillingPeriod().equals(billingPeriod));
+        if (duplicatePeriod) {
+            throw new DomainValidationException(
+                    "BR09",
+                    "Unit " + getUnitCode() + " already has a dues charge for " + billingPeriod + "."
+            );
+        }
+        DuesCharge charge = new DuesCharge(this, billingPeriod, amount, dueDate);
+        duesCharges.add(charge);
+        return charge;
+    }
+
+    public List<DuesCharge> getDuesCharges() {
+        return Collections.unmodifiableList(duesCharges);
+    }
+
+    public BigDecimal getTotalOutstanding() {
+        return duesCharges.stream()
+                .map(DuesCharge::getOutstandingAmount)
+                .reduce(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP), BigDecimal::add);
+    }
+
+    public BigDecimal getOverdueOutstanding(LocalDate on) {
+        return duesCharges.stream()
+                .filter(c -> c.getStatus(on) == ChargeStatus.OVERDUE)
+                .map(DuesCharge::getOutstandingAmount)
+                .reduce(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP), BigDecimal::add);
     }
 
     @Override
